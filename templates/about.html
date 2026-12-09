@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}About RideNest{% endblock title %}
+
+{% block body %}
+<main class="rn-about-page">
+  <section class="rn-about-hero">
+    <div class="rn-container rn-about-layout">
+      <div>
+        <p class="rn-eyebrow">A MORE HUMAN WAY TO RENT</p>
+        <h1>We believe the<br>journey should feel<br><em>easy from here.</em></h1>
+      </div>
+      <div class="rn-about-image">
+        <img src="{% static 'car1.jpg' %}" alt="A RideNest car ready for a drive">
+        <span>Make the road yours.</span>
+      </div>
+    </div>
+  </section>
+  <section class="rn-section rn-about-details">
+    <div class="rn-container rn-about-details-layout">
+      <p class="rn-eyebrow">ABOUT RIDENEST</p>
+      <div>
+        <h2>More freedom in the way you get there.</h2>
+        <p>RideNest brings the car choices, daily rates, and booking details together in one straightforward experience. Whether you're planning a quick trip or a change of scenery, we help you take the next step with confidence.</p>
+        <a class="rn-button" href="/vehicles">Explore available cars <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+  <section class="rn-about-values">
+    <div class="rn-container rn-value-grid">
+      <article><span>01</span><h3>Clear choices</h3><p>Browse vehicles and compare the daily rate before you book.</p></article>
+      <article><span>02</span><h3>Simple steps</h3><p>Share your trip details through one easy booking form.</p></article>
+      <article><span>03</span><h3>Here to help</h3><p>Reach out to the RideNest team when you need a hand.</p></article>
+    </div>
+  </section>
+</main>
+{% endblock body %}

@@ -1,0 +1,71 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7f2">
+    <title>{% block title %}Home{% endblock title %} | RideNest</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.3.1/dist/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <link rel="stylesheet" href="{% static 'ridenest.css' %}">
+    {% block style %}{% endblock style %}
+  </head>
+  <body class="ridenest-app">
+    <header class="rn-header">
+      <div class="rn-header-inner">
+        <a class="rn-brand" href="/" aria-label="RideNest home">
+          <span class="rn-brand-mark" aria-hidden="true">R</span>
+          <span>Ride<span class="rn-brand-accent">Nest</span></span>
+        </a>
+
+        <button class="rn-menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-navigation">
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav class="rn-navigation" id="primary-navigation" aria-label="Main navigation">
+          <a href="/vehicles">Explore cars</a>
+          <a href="/about">How it works</a>
+          <a href="/contact">Contact</a>
+          <div class="rn-nav-actions">
+            {% if user.is_authenticated %}
+              <span class="rn-user-greeting">Hi, {{ user.username }}</span>
+              <a class="rn-nav-login" href="/signout">Log out</a>
+            {% else %}
+              <a class="rn-nav-login" href="/signin">Log in</a>
+              <a class="rn-button rn-button-small" href="/register">Create account</a>
+            {% endif %}
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      {% block body %}{% endblock body %}
+    </main>
+
+    <footer class="rn-footer">
+      <div class="rn-footer-inner">
+        <a class="rn-brand rn-footer-brand" href="/" aria-label="RideNest home">
+          <span class="rn-brand-mark" aria-hidden="true">R</span>
+          <span>Ride<span class="rn-brand-accent">Nest</span></span>
+        </a>
+        <p>Find your ride. Make the day yours.</p>
+        <div class="rn-footer-links">
+          <a href="/vehicles">Explore cars</a>
+          <a href="/about">About RideNest</a>
+          <a href="/contact">Get in touch</a>
+        </div>
+        <span class="rn-copyright">© 2026 RideNest</span>
+      </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.14.7/dist/umd/popper.min.js" integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.3.1/dist/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
+    <script src="{% static 'app.js' %}"></script>
+    <script src="{% static 'vehicle-filter.js' %}?v=2"></script>
+    <script src="{% static 'ridenest.js' %}"></script>
+  </body>
+</html>

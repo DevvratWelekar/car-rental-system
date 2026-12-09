@@ -1,0 +1,296 @@
+{% extends 'base.html' %}
+
+{% block title %}Vehicles{% endblock title %}
+{%load static%}
+<link rel="stylesheet" href="{%static 'style.css'%}">
+{% block body %}
+<form method="post" action="\bill">
+  {% csrf_token %}
+<div class="container" id="yo">
+  
+  <div class="cols my-4">
+    <h2 style="text-align : center" class="head my-4">Booking Details</h2>   
+      <div class="form-group col-md-12">
+        <label for="inputEmail4">Full Name : </label>
+        <input type="text" class="form-control" id="billname" name = "billname" placeholder="Full Name" required>
+      </div>
+      <div class="form-row ">
+        <div class="form-group col-md-6">
+          <label for="billemail">Email : </label>
+          <input type="email" class="form-control" id="billemail" name = "billemail" placeholder="name@gmail.com" required>
+        </div>
+        <div class="form-group col-md-6">
+          <label for="billphone">Phone Number : </label>
+          <input type="tel" class="form-control" id="billphone" name = "billphone" placeholder="eg: 86240703866" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="inputAddress">Address</label>
+        <input type="text" class="form-control" id="billaddress" name = "billaddress" placeholder="Enter your address" required>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group col-md-6">
+          <label for="inputCity">City</label>
+          <input type="text" class="form-control" id="billcity" name="billcity" required>
+        </div>
+        <div class="form-group col-md-4">
+          <label for="inputState">State</label>
+          <select id="inputState" class="form-control">
+            <option selected>Choose...</option>
+            <option>Maharashtra</option>
+            <option>Delhi</option>
+            <option>Andra Pradesh</option>
+            <option>Gujarat</option>
+            <option>Tamil Nadu</option>
+            <option>Kerala</option>
+            <option>Karnataka</option>
+          </select>
+        </div>
+        <div class="form-group col-md-2">
+          <label for="inputZip">Pin Code</label>
+          <input type="text" class="form-control" id="inputZip">
+        </div>
+      {% comment %} <p>Price : {{cars.price}}</p> {% endcomment %}
+      </div>  
+      <h2 style="text-align : center" class="head my-4">Car Details</h2>
+      <div class="form-row ">
+        <div class="form-group col-md-6">
+          <label for="cars11">Car Chosen (For Confirmation)</label>
+          <select id="cars11" name="cars11" class="form-control" required>
+            <option selected="selected" disabled>Choose...</option>
+            {% for car in cars %}
+            <option value="{{ car.car_name }}" data-price="{{ car.price }}">{{ car.car_name }} (Rs {{ car.price }}/day)</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="form-group col-md-6" >
+          <label for="color1">Color of the car</label>
+          <select id="color1" class="form-control">
+            <option selected>Choose...</option>
+            <option value="Black">Black</option>
+            <option value="Red">Red</option>
+            <option value="White">White</option>
+            <option value="Silver">Silver</option>
+            <option value="Blue">Blue</option>
+          </select>
+        </div>
+    
+      </div>
+      <div class="form-row ">
+        <div class="form-group col-md-6" id="d11">
+          <label for="dayss">No. of days : </label>
+            <input type="number" class="form-control" id="dayss" name ="dayss" min=1 max = 30 required>
+        </div>
+        <div class="form-group col-md-6">
+          <label for="date">Pickup Date : </label>
+          <input type="date" class="form-control" id="date" name="date" required>
+        </div>
+      </div>
+      <div class="form-row ">
+        <div class="form-group col-md-6">
+          <label for="fl">From Location: </label>
+          <input type="text" class="form-control" id="fl" name="fl" required>
+        </div>
+        <div class="form-group col-md-6">
+          <label for="tl">To Location : </label>
+          <input type="text" class="form-control" id="tl" name="tl" required>
+        </div> 
+      </div>   
+   
+  
+
+      <div class="cols1 my-4">
+        <h2 style="text-align : center">Total Bill</h2>
+        <ul class="list-group">
+          <li class="list-group-item d-flex justify-content-between align-items-center my-3" id="rentsec">
+            <p>
+               Estimated rental total: <span></span>
+            </p>
+         </li>
+        </ul>
+      </div>
+  </div>
+</div>
+
+<div class="text-center">
+  <button class="btn btn-primary " type="button" data-toggle="modal" data-target="#exampleModalLong" id="showre" onclick="validateBookingForm() && calculate()">Display Bill</button> 
+  <div class="modal fade" id="exampleModalLong" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true" id="13">
+    <div class="modal-dialog modal-lg modal-dialog-centered" role="document" id="14" style="height:750px">
+      <div class="modal-content" id="15" style="background-color:rgb(226, 239, 251); ">
+        <div class="modal-header">
+          <h5 class="modal-title" id="exampleModalCenterTitle">Booking estimate</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <article class="rn-receipt" id="printThis">
+            <header class="rn-receipt-header">
+              <div class="rn-receipt-brand">
+                <span class="rn-receipt-logo" aria-hidden="true">R</span>
+                <span><strong>RideNest</strong><small>CAR RENTALS</small></span>
+              </div>
+              <div class="rn-receipt-company">
+                <h2>RideNest Car Rentals</h2>
+                <p>Online vehicle-rental booking service</p>
+                <a href="/contact">Customer support: RideNest contact page</a>
+              </div>
+              <div class="rn-receipt-status">
+                <strong>BOOKING ESTIMATE</strong>
+                <span>Pending confirmation</span>
+              </div>
+            </header>
+
+            <div class="rn-receipt-title">
+              <div>
+                <p class="rn-eyebrow">YOUR TRIP, AT A GLANCE</p>
+                <h1>Booking summary</h1>
+              </div>
+              <p>Prepared <time id="receipt-date"></time></p>
+            </div>
+
+            <section class="rn-receipt-details" aria-label="Booking details">
+              <div class="rn-receipt-detail">
+                <span>Customer</span>
+                <strong id="receipt-customer-name"></strong>
+                <small id="receipt-customer-email"></small>
+                <small id="receipt-customer-phone"></small>
+              </div>
+              <div class="rn-receipt-detail">
+                <span>Vehicle</span>
+                <strong id="receipt-car-name"></strong>
+                <small>Colour: <span id="receipt-car-color"></span></small>
+              </div>
+              <div class="rn-receipt-detail">
+                <span>Pickup</span>
+                <strong id="receipt-pickup-date"></strong>
+                <small><span id="receipt-rental-days"></span> rental day(s)</small>
+              </div>
+              <div class="rn-receipt-detail">
+                <span>Journey</span>
+                <strong><span id="receipt-from"></span> → <span id="receipt-to"></span></strong>
+                <small>Pickup to drop-off</small>
+              </div>
+            </section>
+
+            <table class="rn-receipt-table">
+              <thead>
+                <tr><th>Rental charge</th><th>Rate</th><th>Days</th><th>Total</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td id="receipt-line-description"></td>
+                  <td id="receipt-daily-rate"></td>
+                  <td id="receipt-line-days"></td>
+                  <td id="receipt-line-total"></td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="rn-receipt-total">
+              <span>Estimated total</span>
+              <strong id="receipt-total"></strong>
+            </div>
+
+            <footer class="rn-receipt-footer">
+              <p>This estimate is not a confirmed booking. Submit the booking request and wait for RideNest confirmation.</p>
+              <div class="rn-receipt-approval">
+                <div class="rn-manager-stamp" aria-label="RideNest rental desk booking estimate stamp">
+                  <span>RIDENEST</span>
+                  <strong>RENTAL DESK</strong>
+                  <small>BOOKING ESTIMATE</small>
+                </div>
+                <div class="rn-manager-signature">
+                  <span class="rn-signature-line"></span>
+                  <strong>Rental Manager</strong>
+                  <small>Confirmation signature</small>
+                </div>
+              </div>
+            </footer>
+          </article>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-primary" id="btnPrint">Print estimate</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <button class="btn btn-primary " type="submit" onclick="return validateBookingForm()"  >Confirm Booking</button>
+    
+</div>
+</form>
+
+<script>
+
+  function calculate(){
+    var select = document.getElementById("cars11");
+    var selectedOption = select.options[select.selectedIndex];
+    var rent = Number(selectedOption.getAttribute('data-price')) || 0;
+    var days = Number(document.getElementById('dayss').value);
+    var total = rent * days;
+    var formatPrice = function(value) {
+      return '₹' + new Intl.NumberFormat('en-IN').format(value);
+    };
+    var setReceiptValue = function(id, value) {
+      document.getElementById(id).textContent = value;
+    };
+
+    document.getElementById('rentsec').querySelector('span').textContent = formatPrice(total);
+    setReceiptValue('receipt-date', new Date().toLocaleDateString('en-IN'));
+    setReceiptValue('receipt-customer-name', document.getElementById('billname').value);
+    setReceiptValue('receipt-customer-email', document.getElementById('billemail').value);
+    setReceiptValue('receipt-customer-phone', document.getElementById('billphone').value);
+    setReceiptValue('receipt-car-name', selectedOption.value);
+    setReceiptValue('receipt-car-color', document.getElementById('color1').value);
+    setReceiptValue('receipt-pickup-date', document.getElementById('date').value);
+    setReceiptValue('receipt-rental-days', days);
+    setReceiptValue('receipt-from', document.getElementById('fl').value);
+    setReceiptValue('receipt-to', document.getElementById('tl').value);
+    setReceiptValue('receipt-line-description', selectedOption.value + ' daily rental');
+    setReceiptValue('receipt-daily-rate', formatPrice(rent));
+    setReceiptValue('receipt-line-days', days);
+    setReceiptValue('receipt-line-total', formatPrice(total));
+    setReceiptValue('receipt-total', formatPrice(total));
+  }
+
+  document.getElementById("btnPrint").onclick = function () {
+    printElement(document.getElementById("printThis"));
+}
+
+function printElement(elem) {
+    var domClone = elem.cloneNode(true);
+    
+    var $printSection = document.getElementById("printSection");
+    
+    if (!$printSection) {
+        var $printSection = document.createElement("div");
+        $printSection.id = "printSection";
+        document.body.appendChild($printSection);
+    }
+    
+    $printSection.innerHTML = "";
+    $printSection.appendChild(domClone);
+    window.print();
+}
+</script>
+<script>
+  // Preselect car from query param or server-provided context variable
+  (function(){
+    const params = new URLSearchParams(window.location.search);
+    // prefer query param, fallback to server-side value
+    const carFromQuery = params.get('car');
+    const carFromServer = "{{ selected_car|default:'' }}";
+    const car = carFromQuery || carFromServer || '';
+    if(car){
+      const sel = document.getElementById('cars11');
+      for(let i=0;i<sel.options.length;i++){
+        if(sel.options[i].value === car){
+          sel.selectedIndex = i; break;
+        }
+      }
+    }
+  })();
+</script>
+{% endblock body %}

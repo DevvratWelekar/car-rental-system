@@ -1,0 +1,187 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Find your next ride{% endblock title %}
+
+{% block body %}
+<div class="rn-home">
+  {% include 'messages.html' %}
+
+  <section class="rn-hero">
+    <div class="rn-container rn-hero-layout">
+      <div class="rn-hero-copy">
+        <p class="rn-eyebrow"><span></span> CAR RENTALS, MADE EASY</p>
+        <h1>A better way to find your <em>next ride.</em></h1>
+        <p class="rn-hero-description">The right car makes every plan feel closer. Explore a hand-picked fleet, compare daily rates, and book the ride that fits your day.</p>
+        <div class="rn-hero-actions">
+          <a class="rn-button" href="/vehicles">Explore the fleet <span aria-hidden="true">→</span></a>
+          <a class="rn-text-link" href="#how-it-works">See how it works <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="rn-hero-proof">
+          <div class="rn-avatar-stack" aria-hidden="true"><span>R</span><span>N</span><span>+</span></div>
+          <p><strong>A simpler start to your journey</strong><br>Browse cars and book at your pace.</p>
+        </div>
+      </div>
+
+      <div class="rn-hero-visual">
+        <div class="rn-hero-image-frame">
+          <img src="{% static 'swift.jpg' %}" alt="A blue car ready for a city drive">
+          <div class="rn-image-label"><span class="rn-live-dot"></span> YOUR NEXT DRIVE STARTS HERE</div>
+        </div>
+        <div class="rn-floating-card rn-floating-card-top">
+          <span class="rn-floating-icon" aria-hidden="true">✦</span>
+          <span><strong>Choose your way</strong><small>City days to weekend escapes</small></span>
+        </div>
+        <div class="rn-floating-card rn-floating-card-bottom">
+          <span class="rn-key-icon" aria-hidden="true">↗</span>
+          <span><strong>One easy booking</strong><small>Your plans, in the driver's seat</small></span>
+        </div>
+        <span class="rn-hero-orbit rn-orbit-one" aria-hidden="true"></span>
+        <span class="rn-hero-orbit rn-orbit-two" aria-hidden="true"></span>
+      </div>
+    </div>
+    <div class="rn-container rn-benefit-strip">
+      <div><span class="rn-benefit-number">01</span><span>Find a car that fits</span></div>
+      <div><span class="rn-benefit-number">02</span><span>Know the daily rate</span></div>
+      <div><span class="rn-benefit-number">03</span><span>Get ready to go</span></div>
+    </div>
+  </section>
+
+  <section class="rn-section rn-feature-section" id="how-it-works">
+    <div class="rn-container">
+      <div class="rn-section-heading">
+        <div>
+          <p class="rn-eyebrow">MADE FOR THE WAY YOU MOVE</p>
+          <h2>Less planning.<br><em>More going.</em></h2>
+        </div>
+        <p>From a quick city trip to a long-awaited getaway, RideNest keeps the car-rental experience clear from the first click.</p>
+      </div>
+
+      <div class="rn-feature-grid">
+        <article class="rn-feature-card">
+          <span class="rn-feature-index">01 / DISCOVER</span>
+          <span class="rn-feature-icon" aria-hidden="true">⌕</span>
+          <h3>Find your kind of drive</h3>
+          <p>Browse the fleet, compare cars, and choose a ride that matches your plans.</p>
+          <a href="/vehicles">Meet the fleet <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="rn-feature-card rn-feature-card-highlight">
+          <span class="rn-feature-index">02 / PLAN</span>
+          <span class="rn-feature-icon" aria-hidden="true">◷</span>
+          <h3>See the details upfront</h3>
+          <p>Check the daily rate and enter your trip details before confirming your booking.</p>
+          <a href="/vehicles">Compare daily rates <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="rn-feature-card">
+          <span class="rn-feature-index">03 / GO</span>
+          <span class="rn-feature-icon" aria-hidden="true">↗</span>
+          <h3>Make room for the day</h3>
+          <p>Share where you're headed and get your rental request on its way.</p>
+          <a href="/contact">Talk to our team <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="rn-demo-section">
+    <div class="rn-container rn-demo-layout">
+      <div class="rn-demo-copy">
+        <p class="rn-eyebrow">A LITTLE PREVIEW</p>
+        <h2>Your next chapter<br>has four wheels.</h2>
+        <p>Start with the vehicle that feels right. RideNest puts the fleet and its daily rates in one simple place, so you can spend less time searching and more time looking forward.</p>
+        <a class="rn-button rn-button-light" href="/vehicles">Find your ride <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="rn-demo-board" aria-label="RideNest fleet preview">
+        <div class="rn-board-top">
+          <div class="rn-board-brand"><span class="rn-board-dot"></span> RideNest <small>FLEET PREVIEW</small></div>
+          <span class="rn-board-date">YOUR NEXT DRIVE</span>
+        </div>
+        <div class="rn-board-title">
+          <div><span>THE FLEET</span><h3>Pick your pace.</h3></div>
+          <span class="rn-board-arrow" aria-hidden="true">↗</span>
+        </div>
+        <div class="rn-board-list">
+          <div class="rn-board-row">
+            <span class="rn-board-car-icon" aria-hidden="true">01</span>
+            <span class="rn-board-car-name">City-friendly</span>
+            <span class="rn-board-car-type">Easy around town</span>
+          </div>
+          <div class="rn-board-row">
+            <span class="rn-board-car-icon rn-board-car-icon-olive" aria-hidden="true">02</span>
+            <span class="rn-board-car-name">Room to roam</span>
+            <span class="rn-board-car-type">Made for the miles</span>
+          </div>
+          <div class="rn-board-row">
+            <span class="rn-board-car-icon rn-board-car-icon-sand" aria-hidden="true">03</span>
+            <span class="rn-board-car-name">A little extra</span>
+            <span class="rn-board-car-type">Arrive your way</span>
+          </div>
+        </div>
+        <div class="rn-board-footer"><span>Browse cars at your own pace</span><span>RIDENEST / 01</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rn-section rn-fleet-preview">
+    <div class="rn-container">
+      <div class="rn-section-heading rn-fleet-heading">
+        <div>
+          <p class="rn-eyebrow">THE RIDENEST FLEET</p>
+          <h2>Find the one<br><em>that feels right.</em></h2>
+        </div>
+        <a class="rn-text-link" href="/vehicles">View all vehicles <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="rn-home-car-grid">
+        {% for car in featured_cars %}
+        <article class="rn-home-car-card">
+          <a class="rn-home-car-image" href="/bill?car={{ car.car_name|urlencode }}">
+            {% if car.image %}
+              <img src="{{ car.image_src }}" alt="{{ car.car_name }}">
+            {% else %}
+              <img src="{% static 'images/car-placeholder.svg' %}" alt="RideNest car placeholder">
+            {% endif %}
+            <span class="rn-car-number">0{{ forloop.counter }}</span>
+          </a>
+          <div class="rn-home-car-info">
+            <div><span class="rn-card-kicker">READY FOR YOUR PLANS</span><h3>{{ car.car_name }}</h3></div>
+            <div class="rn-home-car-price"><strong>₹{{ car.price }}</strong><span>/ day</span></div>
+          </div>
+          <p>{{ car.car_desc|truncatewords:12 }}</p>
+          <a class="rn-card-link" href="/bill?car={{ car.car_name|urlencode }}">Book this car <span aria-hidden="true">↗</span></a>
+        </article>
+        {% empty %}
+        <article class="rn-home-car-card rn-empty-fleet-card">
+          <div class="rn-home-car-image"><img src="{% static 'car1.jpg' %}" alt="Red car for a weekend drive"></div>
+          <div class="rn-home-car-info"><div><span class="rn-card-kicker">A CITY FAVORITE</span><h3>City drives</h3></div><span class="rn-car-symbol">01</span></div>
+          <p>Find a comfortable ride for errands, plans, and the everyday.</p>
+          <a class="rn-card-link" href="/vehicles">Explore available cars <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="rn-home-car-card rn-empty-fleet-card">
+          <div class="rn-home-car-image"><img src="{% static 'car3.webp' %}" alt="Car ready for a longer trip"></div>
+          <div class="rn-home-car-info"><div><span class="rn-card-kicker">ROOM FOR THE ROAD</span><h3>Weekend escapes</h3></div><span class="rn-car-symbol">02</span></div>
+          <p>Make space for the people and moments coming along.</p>
+          <a class="rn-card-link" href="/vehicles">Explore available cars <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="rn-home-car-card rn-empty-fleet-card">
+          <div class="rn-home-car-image"><img src="{% static 'car5.jpg' %}" alt="Car for a special occasion"></div>
+          <div class="rn-home-car-info"><div><span class="rn-card-kicker">MAKE IT A MOMENT</span><h3>Something special</h3></div><span class="rn-car-symbol">03</span></div>
+          <p>Choose a ride that makes the occasion feel like yours.</p>
+          <a class="rn-card-link" href="/vehicles">Explore available cars <span aria-hidden="true">↗</span></a>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="rn-cta-section">
+    <div class="rn-container rn-cta-inner">
+      <div>
+        <p class="rn-eyebrow">WHERE WILL YOU GO?</p>
+        <h2>Good plans deserve<br>a great <em>getaway.</em></h2>
+      </div>
+      <a class="rn-button rn-button-light" href="/vehicles">Start exploring <span aria-hidden="true">→</span></a>
+    </div>
+    <span class="rn-cta-decoration" aria-hidden="true">R</span>
+  </section>
+</div>
+{% endblock body %}

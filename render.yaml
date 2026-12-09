@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: ridenest
+    runtime: python
+    plan: free
+    buildCommand: bash build.sh
+    startCommand: gunicorn vehicles.wsgi:application --bind 0.0.0.0:$PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.10
+      - key: DJANGO_DEBUG
+        value: "False"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: DJANGO_ALLOWED_HOSTS
+        value: 127.0.0.1,localhost

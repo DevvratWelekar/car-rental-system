@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Explore the fleet{% endblock title %}
+
+{% block body %}
+<main class="rn-fleet-page">
+  <section class="rn-fleet-hero">
+    <div class="rn-container rn-fleet-hero-inner">
+      <div>
+        <p class="rn-eyebrow">YOUR NEXT DRIVE STARTS HERE</p>
+        <h1>Meet the fleet.<br><em>Pick your pace.</em></h1>
+      </div>
+      <p>Take a look around, compare daily rates, and find a car that feels right for the road ahead.</p>
+    </div>
+  </section>
+
+  <section class="rn-container rn-fleet-content">
+    <div class="rn-filter-panel">
+      <label class="rn-search-field" for="vehicleSearch">
+        <span aria-hidden="true">⌕</span>
+        <input type="search" id="vehicleSearch" class="form-control" placeholder="Search by car name" autocomplete="off">
+      </label>
+      <label class="rn-price-field" for="priceFilter">
+        <span>Daily rate</span>
+        <select id="priceFilter" class="form-control">
+          <option value="all">Any price</option>
+          <option value="budget">Under ₹3,000</option>
+          <option value="mid">₹3,000 – ₹6,000</option>
+          <option value="premium">Over ₹6,000</option>
+        </select>
+      </label>
+      <button class="rn-reset-button" type="button" onclick="resetFilters()">Reset</button>
+    </div>
+    <p class="rn-result-count" id="resultCount" aria-live="polite"></p>
+
+    <div class="rn-fleet-grid">
+      {% for i in car %}
+      <article class="rn-fleet-card" data-name="{{ i.car_name|lower }}" data-price="{{ i.price }}">
+        <a class="rn-fleet-card-image" href="/bill?car={{ i.car_name|urlencode }}" aria-label="Book {{ i.car_name }}">
+          {% if i.image %}
+            <img src="{{ i.image_src }}" alt="{{ i.car_name }}">
+          {% else %}
+            <img src="{% static 'images/car-placeholder.svg' %}" alt="RideNest car placeholder">
+          {% endif %}
+          <span class="rn-fleet-card-index">{{ forloop.counter|stringformat:"02d" }}</span>
+        </a>
+        <div class="rn-fleet-card-body">
+          <div class="rn-fleet-card-heading">
+          <div>
+            {% if i.is_most_requested %}<span class="rn-popular-badge">Most requested</span>{% endif %}
+            <span class="rn-card-kicker">A RIDE FOR YOUR DAY</span><h2>{{ i.car_name }}</h2>
+          </div>
+            <div class="rn-home-car-price"><strong>₹{{ i.price }}</strong><span>/ day</span></div>
+          </div>
+          <p>{{ i.car_desc }}</p>
+          <a class="rn-card-link" href="/bill?car={{ i.car_name|urlencode }}">Choose this car <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+      {% empty %}
+      <div class="rn-empty-state">
+        <span aria-hidden="true">✦</span>
+        <h2>Your next ride is on its way.</h2>
+        <p>There aren't any vehicles listed yet. Check back soon or get in touch with us.</p>
+        <a class="rn-button" href="/contact">Contact RideNest <span aria-hidden="true">→</span></a>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+</main>
+{% endblock body %}
