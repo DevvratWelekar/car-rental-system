@@ -6,6 +6,7 @@ urlpatterns = [
     path("",views.index, name = 'home'),
     path("home",views.index, name = 'home'),
     path("about",views.about,name = 'about'),
+    path("image-credits", views.image_credits, name="image_credits"),
     path("vehicles", views.vehicles, name= "vehicles"),
     path("register", views.register, name="register"),
     path("signin", views.signin, name="signin"),

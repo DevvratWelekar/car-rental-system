@@ -1891,6 +1891,40 @@ body.ridenest-app {
   text-transform: uppercase;
 }
 
+.rn-credit-page {
+  min-height: 55vh;
+  padding-top: 70px;
+  padding-bottom: 90px;
+}
+
+.rn-credit-page h1 {
+  margin: 0 0 14px;
+  font-size: clamp(2.4rem, 5vw, 3.8rem);
+}
+
+.rn-credit-intro {
+  max-width: 700px;
+  color: var(--rn-muted);
+  line-height: 1.7;
+}
+
+.rn-credit-list {
+  display: grid;
+  gap: 14px;
+  max-width: 850px;
+  margin: 30px 0 0;
+  padding-left: 20px;
+  color: var(--rn-muted);
+  line-height: 1.6;
+}
+
+.rn-credit-list a {
+  color: var(--rn-green) !important;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 @media (max-width: 640px) {
   .rn-receipt {
     padding: 18px;

@@ -32,9 +32,18 @@ class BookingReceiptTests(TestCase):
         self.assertContains(response, 'receipt-customer-name')
         self.assertContains(response, 'receipt-daily-rate')
 
+    def test_photo_credits_are_available_from_the_site(self):
+        response = self.client.get('/image-credits')
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'CC BY-SA 4.0')
+        self.assertContains(response, 'DjDavid1998')
+
 
 class FleetPopularityTests(TestCase):
     def test_fleet_marks_all_cars_tied_for_most_booking_requests(self):
+        Car.objects.create(car_name='Alto 800')
+        Car.objects.create(car_name='Innova Crysta')
         Order.objects.create(cars='Alto 800')
         Order.objects.create(cars='Alto 800')
         Order.objects.create(cars='Innova Crysta')

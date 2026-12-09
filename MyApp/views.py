@@ -24,6 +24,9 @@ def index(request):
 def about(request):
     return render(request,'about.html')
 
+def image_credits(request):
+    return render(request, 'image_credits.html')
+
 def register(request):
     if request.method == "POST":
         name = request.POST['name']
