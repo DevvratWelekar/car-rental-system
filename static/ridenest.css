@@ -1200,19 +1200,6 @@ body.ridenest-app {
   color: var(--rn-muted);
 }
 
-.rn-login-mark {
-  display: grid;
-  width: 48px;
-  height: 48px;
-  margin: 0 auto 13px;
-  place-items: center;
-  border-radius: 15px 15px 15px 4px;
-  background: var(--rn-green);
-  color: var(--rn-lime);
-  font-size: 1.35rem;
-  font-weight: 800;
-}
-
 .rn-navigation .rn-button:hover {
   color: white !important;
 }
@@ -1254,10 +1241,6 @@ body.ridenest-app {
   border-color: var(--rn-lime);
   background: var(--rn-lime);
   color: var(--rn-ink);
-}
-
-.ridenest-app .gradient-form {
-  background-color: transparent !important;
 }
 
 .ridenest-app .rn-register-page {

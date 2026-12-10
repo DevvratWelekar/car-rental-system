@@ -1,4 +1,5 @@
 from django.test import TestCase
+from django.contrib.auth.models import User
 
 from .models import Car, Order
 
@@ -54,3 +55,45 @@ class FleetPopularityTests(TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, 'Most requested', count=2)
+
+
+class SignInTests(TestCase):
+    def setUp(self):
+        self.user = User.objects.create_user(
+            username='rider',
+            password='test-password-123',
+        )
+
+    def test_signin_page_renders_accessible_form_and_image(self):
+        response = self.client.get('/signin')
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, '<title>Sign in | RideNest</title>')
+        self.assertContains(response, 'username and password you created')
+        self.assertContains(response, 'for="loginusername"')
+        self.assertContains(response, 'autocomplete="current-password"')
+        self.assertContains(response, 'static/login.jpg')
+        self.assertContains(response, 'Create an account')
+
+    def test_valid_credentials_log_user_in_and_redirect_to_fleet(self):
+        response = self.client.post('/signin', {
+            'loginusername': self.user.username,
+            'loginpassword': 'test-password-123',
+        })
+
+        self.assertRedirects(response, '/vehicles')
+        self.assertEqual(
+            self.client.session['_auth_user_id'],
+            str(self.user.pk),
+        )
+
+    def test_invalid_or_missing_credentials_show_error_without_server_error(self):
+        for credentials in (
+            {'loginusername': 'rider', 'loginpassword': 'incorrect'},
+            {},
+        ):
+            with self.subTest(credentials=credentials):
+                response = self.client.post('/signin', credentials, follow=True)
+
+                self.assertEqual(response.status_code, 200)
+                self.assertContains(response, 'Invalid credentials')

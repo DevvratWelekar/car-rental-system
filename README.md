@@ -1,32 +1,32 @@
-# RideNest 🚗
+# RideNest
 
 A Django-based car rental experience for browsing vehicles, requesting bookings, and managing the fleet.
 
 ---
 
-## 📋 Project Overview
+## Project Overview
 
 The **Car Rental System** is a full-stack Django web application designed to simplify vehicle rental operations. It allows users to browse available vehicles, make bookings, manage rental details, and generate bills for their rentals.
 
-### ✨ Key Features
+### Key Features
 
-- 🚗 **Vehicle Management** - Browse and manage cars with images and pricing
-- 📅 **Booking System** - Easy-to-use booking interface with date selection
-- 💰 **Dynamic Billing** - Real-time bill calculation based on vehicle and rental duration
-- 👤 **User Authentication** - Secure login/signup for customers
-- 📝 **Order Tracking** - Store and manage rental orders
-- 📧 **Contact Form** - Customer inquiries and feedback
-- 🎨 **Responsive Design** - Mobile-friendly interface with attractive UI
+- **Vehicle Management** - Browse and manage cars with images and pricing
+- **Booking System** - Easy-to-use booking interface with date selection
+- **Dynamic Billing** - Real-time bill calculation based on vehicle and rental duration
+- **User Authentication** - Secure login/signup for customers
+- **Order Tracking** - Store and manage rental orders
+- **Contact Form** - Customer inquiries and feedback
+- **Responsive Design** - Mobile-friendly interface with attractive UI
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 | Technology | Purpose |
 |-----------|---------|
 | **Django 5.2 LTS** | Web Framework |
 | **Python 3.12** | Backend Language |
-| **SQLite3 / PostgreSQL** | Local / Production database |
+| **MySQL** | Local / Production database |
 | **Bootstrap 5** | Frontend Styling |
 | **Pillow** | Image Processing |
 | **HTML5/CSS3/JavaScript** | Frontend |
@@ -36,9 +36,9 @@ The **Car Rental System** is a full-stack Django web application designed to sim
 ## 📦 Installation & Setup
 
 ### Prerequisites
-- Python 3.11+
-- pip (Python Package Manager)
-- Git
+-Python 3.11+
+-pip (Python Package Manager)
+-Git
 
 ### Step 1: Clone the Repository
 ```bash
@@ -78,7 +78,7 @@ On macOS/Linux, create the environment with `python3 -m venv .venv`, then run:
 .\.venv\Scripts\python.exe manage.py runserver
 ```
 
-Visit: `http://127.0.0.1:8000/` 🎉
+Visit: `http://127.0.0.1:8000/`
 
 For local development, Django defaults to `DEBUG=True`. `.env.example` documents
 deployment settings; Django does not load `.env` files automatically, so set
@@ -86,7 +86,7 @@ production environment variables in your hosting platform.
 
 ---
 
-## 🗂️ Project Structure
+##  Project Structure
 
 ```
 Car-Rental-System/
@@ -117,7 +117,7 @@ vehicle photo sources and licenses are documented in [IMAGE_CREDITS.md](./IMAGE_
 
 ---
 
-## 🚀 Usage
+## Usage
 
 ### For Customers:
 1. **Sign Up/Login** - Create an account or login
@@ -136,7 +136,7 @@ vehicle photo sources and licenses are documented in [IMAGE_CREDITS.md](./IMAGE_
 
 ---
 
-## 🚀 Deploy to Render
+## Deploy to Render
 
 This repository contains a Django app; it is not a Streamlit app. Use a
 Django-compatible service on Render rather than Streamlit Community Cloud.
@@ -188,7 +188,7 @@ Django-compatible service on Render rather than Streamlit Community Cloud.
 
 ---
 
-## 🤝 Contributing
+## Contributing
 
 1. Fork the repository
 2. Create a feature branch (`git checkout -b feature/your-feature`)
@@ -198,17 +198,17 @@ Django-compatible service on Render rather than Streamlit Community Cloud.
 
 ---
 
-## 👨‍💻 Author
+## Author
 
 **Devvrat Welekar**
 
-- 📧 Email: [devwelekar@gmail.com](mailto:devwelekar@gmail.com)
-- 🔗 GitHub: [github.com/devvratwelekar2003](https://github.com/devvratwelekar2003)
-- 💼 LinkedIn: [linkedin.com/in/devvrat-welekar](https://linkedin.com/in/devvrat-welekar)
+- Email: [devwelekar@gmail.com](mailto:devwelekar@gmail.com)
+- GitHub: [github.com/devvratwelekar2003](https://github.com/DevvratWelekar)
+- LinkedIn: [linkedin.com/in/devvrat-welekar](https://linkedin.com/in/devvrat-welekar)
 
 ---
 
-## 📝 License
+## License
 
 This project is open source and available under the MIT License.
 

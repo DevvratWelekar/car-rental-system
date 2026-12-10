@@ -61,10 +61,10 @@ def register(request):
 
 def signin(request):
     if request.method == "POST":
-        loginusername = request.POST['loginusername']
-        loginpassword = request.POST['loginpassword']
+        loginusername = request.POST.get('loginusername', '').strip()
+        loginpassword = request.POST.get('loginpassword', '')
 
-        user = authenticate(username = loginusername,password = loginpassword)
+        user = authenticate(username=loginusername, password=loginpassword)
         if user is not None:
             login(request, user)
             # messages.success(request,"Successfully logged in!")
@@ -74,7 +74,6 @@ def signin(request):
             return redirect('signin')
 
     else:
-        print("error")
         return render(request,'login.html')
 
 def signout(request):
