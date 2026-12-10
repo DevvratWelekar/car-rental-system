@@ -86,7 +86,7 @@ production environment variables in your hosting platform.
 
 ---
 
-##  Project Structure
+## Project Structure
 
 ```
 Car-Rental-System/
@@ -203,8 +203,8 @@ Django-compatible service on Render rather than Streamlit Community Cloud.
 **Devvrat Welekar**
 
 - Email: [devwelekar@gmail.com](mailto:devwelekar@gmail.com)
-- GitHub: [github.com/devvratwelekar2003](https://github.com/DevvratWelekar)
-- LinkedIn: [linkedin.com/in/devvrat-welekar](https://linkedin.com/in/devvrat-welekar)
+- GitHub: [github.com/DevvratWelekar](https://github.com/DevvratWelekar)
+- LinkedIn: [linkedin.com/in/devvrat-welekar](https://www.linkedin.com/in/devvrat-welekar/)
 
 ---
 
