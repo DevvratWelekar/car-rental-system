@@ -33,7 +33,7 @@ The **Car Rental System** is a full-stack Django web application designed to sim
 
 ---
 
-## 📦 Installation & Setup
+## Installation & Setup
 
 ### Prerequisites
 -Python 3.11+
