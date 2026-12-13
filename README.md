@@ -203,6 +203,7 @@ Django-compatible service on Render rather than Streamlit Community Cloud.
 **Devvrat Welekar**
 
 - Email: [devwelekar@gmail.com](devwelekar@gmail.com)
+- GitHub: [github.com/DevvratWelekar](https://github.com/DevvratWelekar)
 - LinkedIn: [linkedin.com/in/devvrat-welekar](https://www.linkedin.com/in/devvrat-welekar/)
 
 ---
@@ -214,5 +215,5 @@ This project is open source and available under the MIT License.
 ---
 
 <p align="center">
-  Made with ❤️ by Devvrat Welekar
+  Made by Devvrat Welekar
 </p>
