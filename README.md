@@ -202,7 +202,7 @@ Django-compatible service on Render rather than Streamlit Community Cloud.
 
 **Devvrat Welekar**
 
-- Email: [devwelekar@gmail.com](mailto:devwelekar@gmail.com)
+- Email: [devwelekar@gmail.com](devwelekar@gmail.com)
 - LinkedIn: [linkedin.com/in/devvrat-welekar](https://www.linkedin.com/in/devvrat-welekar/)
 
 ---
